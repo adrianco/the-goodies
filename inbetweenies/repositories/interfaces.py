@@ -3,6 +3,11 @@ Inbetweenies Repository Interfaces - Abstract base classes for repositories
 
 These interfaces define the contract that repositories must implement
 to support the Inbetweenies sync protocol.
+
+There is deliberately no conflict-resolution interface here: resolution is
+server-authoritative and lives only in inbetweenies/sync/ (ConflictResolver)
+and funkygibbon/api/sync.py. An unimplemented ConflictAware ABC was removed
+2026-12-03 for that reason.
 """
 
 from abc import ABC, abstractmethod
@@ -52,19 +57,6 @@ class ChangeTrackable(ABC):
     @abstractmethod
     async def mark_synced(self, entity_id: str, sync_time: datetime) -> None:
         """Mark an entity as synced."""
-        pass
-
-
-class ConflictAware(ABC):
-    """Interface for repositories that handle conflicts."""
-
-    @abstractmethod
-    async def resolve_conflict(
-        self,
-        local_entity: Any,
-        remote_data: Dict[str, Any]
-    ) -> ConflictResolution:
-        """Resolve a conflict between local and remote data."""
         pass
 
 

@@ -8,13 +8,11 @@ implementations should follow for consistent data access patterns.
 from .interfaces import (
     BaseSyncRepository,
     SyncCapable,
-    ConflictAware,
     ChangeTrackable
 )
 
 __all__ = [
     'BaseSyncRepository',
     'SyncCapable',
-    'ConflictAware',
     'ChangeTrackable'
 ]

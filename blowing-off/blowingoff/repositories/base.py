@@ -12,7 +12,7 @@ FUNCTIONALITY:
 - Generic repository pattern for type-safe data access
 - Specialized queries for sync operations (pending, conflicts)
 - Automatic sync tracking for create/update operations
-- Conflict resolution support with optimistic locking
+- Conflict flagging (mark_conflict); the server resolves, never the client
 - Time-based change tracking for incremental sync
 - Client-side sync status tracking via ClientSyncTracking model
 - Transaction-aware with explicit flush control
@@ -42,6 +42,9 @@ REVISION HISTORY:
 - 2025-07-29: Implemented ClientSyncTracking for local change detection
 - 2025-07-29: Added get_pending(), get_conflicts(), mark_synced() methods
 - 2025-07-29: Automatic sync tracking on create/update operations
+- 2026-12-03: Removed uncalled resolve_conflict(); it would have written a
+  local resolution and queued it for push, contradicting server-authoritative
+  conflict handling (CLAUDE.md sync invariant)
 
 DEPENDENCIES:
 - SQLAlchemy 2.0+ with async support
@@ -209,22 +212,6 @@ class ClientBaseRepository(Generic[T]):
         # Find or create sync tracking record
         sync_record = await self._get_or_create_sync_record(id)
         sync_record.mark_conflict(error)
-
-        await self.session.flush()
-        return entity
-
-    async def resolve_conflict(self, id: str, **kwargs) -> Optional[T]:
-        """Resolve conflict by updating entity."""
-        entity = await self.get(id)
-        if not entity:
-            return None
-
-        for key, value in kwargs.items():
-            if hasattr(entity, key):
-                setattr(entity, key, value)
-
-        # Mark as pending for sync
-        await self._mark_pending(id, "update")
 
         await self.session.flush()
         return entity
