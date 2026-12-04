@@ -29,19 +29,34 @@ JPEG_QUALITY_MIN = 55
 JPEG_QUALITY_STEP = 5
 
 
+def _sips_dims(path: str) -> Tuple[int, int]:
+    import subprocess
+    out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", path],
+                         check=True, capture_output=True, text=True).stdout
+    vals = {k.strip(): v.strip() for k, _, v in
+            (line.partition(":") for line in out.splitlines()[1:])}
+    return int(vals["pixelWidth"]), int(vals["pixelHeight"])
+
+
 def _compress_with_sips(data: bytes) -> Tuple[bytes, Dict[str, Any]]:
     """macOS fallback when Pillow is missing or can't decode (e.g. HEIC without
-    pillow-heif). sips ships with macOS and reads HEIC natively."""
+    pillow-heif). sips ships with macOS and reads HEIC natively.
+
+    Returns the same info keys as the Pillow path so callers (and the CLI)
+    can't tell them apart. Never upscales: sips -Z enlarges small images, so
+    it is only passed when the image exceeds the dimension being tried."""
     import os, subprocess, tempfile
     with tempfile.TemporaryDirectory() as td:
         src, out = os.path.join(td, "in"), os.path.join(td, "out.jpg")
         with open(src, "wb") as f:
             f.write(data)
-        final = b""
+        orig_dims = _sips_dims(src)
+        final, quality = b"", JPEG_QUALITY_START
         for dim in (MAX_DIMENSION, 1200, 1000):
-            for q in range(JPEG_QUALITY_START, JPEG_QUALITY_MIN - 1, -JPEG_QUALITY_STEP):
-                subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", str(q),
-                                "-Z", str(dim), src, "--out", out],
+            resize = ["-Z", str(dim)] if max(orig_dims) > dim else []
+            for quality in range(JPEG_QUALITY_START, JPEG_QUALITY_MIN - 1, -JPEG_QUALITY_STEP):
+                subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", str(quality),
+                                *resize, src, "--out", out],
                                check=True, capture_output=True)
                 with open(out, "rb") as f:
                     final = f.read()
@@ -49,8 +64,10 @@ def _compress_with_sips(data: bytes) -> Tuple[bytes, Dict[str, Any]]:
                     break
             if len(final) <= TARGET_MAX_BYTES:
                 break
+        final_dims = _sips_dims(out)
     return final, {"orig_size": len(data), "final_size": len(final),
-                   "format_in": "via-sips", "format_out": "JPEG"}
+                   "orig_dims": orig_dims, "final_dims": final_dims,
+                   "format_in": "via-sips", "format_out": "JPEG", "quality": quality}
 
 
 def compress_image(data: bytes) -> Tuple[bytes, Dict[str, Any]]:
