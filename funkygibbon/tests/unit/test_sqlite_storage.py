@@ -4,7 +4,6 @@ Unit tests for SQLite storage operations
 import pytest
 import sqlite3
 from datetime import datetime, timedelta, timezone
-from unittest.mock import Mock, patch
 
 
 class TestSQLiteStorage:

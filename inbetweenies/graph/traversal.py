@@ -4,8 +4,8 @@ Graph traversal algorithms and utilities.
 Provides various graph traversal algorithms for exploring entity relationships.
 """
 
-from typing import List, Dict, Set, Optional, Callable, Any
-from collections import deque, defaultdict
+from typing import List, Optional, Callable
+from collections import deque
 from abc import ABC, abstractmethod
 
 from ..models import Entity, EntityRelationship, RelationshipType

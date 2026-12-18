@@ -20,7 +20,6 @@ to_dict() must be *total* and *idempotent* over its own output.
 import json
 from datetime import datetime, timezone
 
-import pytest
 
 from inbetweenies.models import (
     Entity,

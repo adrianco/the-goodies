@@ -155,7 +155,7 @@ class FGClient:
             try:
                 res = self.call("list_entities", entity_type=(entity_type or "").lower() or None,
                                 limit=page_size, offset=offset)
-            except FGError as e:
+            except FGError:
                 # An undeclared type is a vocabulary refusal, not "no rows" — surface it.
                 raise
             batch = res.get("entities") or []

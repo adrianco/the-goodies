@@ -6,11 +6,9 @@ and operate in offline mode.
 """
 
 import pytest
-import pytest_asyncio
 import asyncio
 import sys
 import os
-from unittest.mock import patch, AsyncMock
 
 from blowingoff import BlowingOffClient
 from inbetweenies.models import Entity, EntityType, SourceType

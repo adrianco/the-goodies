@@ -2,8 +2,6 @@
 Unit tests for Entity model
 """
 
-import pytest
-from datetime import datetime
 from uuid import uuid4
 
 from funkygibbon.models import Entity, EntityType, SourceType

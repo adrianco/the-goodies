@@ -52,7 +52,6 @@ a test ends up agreeing with a bug. See ``TIMELINE`` below.
 """
 
 import asyncio
-import json
 import os
 import sys
 from datetime import datetime, timezone
@@ -66,7 +65,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy import text
 
-from inbetweenies.models import Base, Entity, EntityType, SourceType, EntityRelationship, RelationshipType, Blob, BlobType, BlobStatus
+from inbetweenies.models import Base, Entity, EntityType, SourceType, EntityRelationship, RelationshipType
 
 
 def _demo_bytes(tag: str) -> str:

@@ -3,7 +3,7 @@ FunkyGibbon Base Models - Essential classes for sync operations
 """
 
 from dataclasses import dataclass
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 from inbetweenies.models import Base
 
 

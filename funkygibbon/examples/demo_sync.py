@@ -12,7 +12,6 @@ import asyncio
 import httpx
 import json
 from datetime import datetime, timezone
-from typing import Dict
 
 
 async def test_sync_api():

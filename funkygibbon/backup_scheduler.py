@@ -54,7 +54,6 @@ scheduler.stop()
 import asyncio
 import logging
 from datetime import datetime, timezone, timedelta
-from pathlib import Path
 from typing import Optional
 
 from apscheduler.schedulers.background import BackgroundScheduler

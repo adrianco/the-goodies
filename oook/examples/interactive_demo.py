@@ -7,7 +7,6 @@ for automated testing or integration scenarios.
 """
 
 import json
-import time
 from oook.cli import MCPClient
 
 

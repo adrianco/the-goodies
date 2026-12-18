@@ -1,6 +1,5 @@
 """Test Entity model functionality."""
 
-import pytest
 import json
 from datetime import datetime, timezone
 from uuid import uuid4

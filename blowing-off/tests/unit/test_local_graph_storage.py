@@ -7,7 +7,6 @@ Tests the local storage functionality for entities and relationships.
 import pytest
 import tempfile
 import shutil
-from pathlib import Path
 from datetime import datetime, UTC
 import uuid
 

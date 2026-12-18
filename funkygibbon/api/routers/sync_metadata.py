@@ -136,7 +136,6 @@ async def record_sync_failure(
         next_retry_time = datetime.fromisoformat(next_retry.replace('Z', '+00:00'))
     else:
         # Default retry in 30 seconds with exponential backoff
-        import math
         backoff_seconds = 30 * (2 ** min(metadata.sync_failures, 6))  # Cap at 30 * 2^6 = 1920 seconds
         next_retry_time = datetime.now(UTC).replace(second=0, microsecond=0) + timedelta(seconds=backoff_seconds)
 

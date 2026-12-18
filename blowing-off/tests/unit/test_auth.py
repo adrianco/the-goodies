@@ -5,10 +5,7 @@ import json
 import aiohttp
 import base64
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
-from unittest.mock import Mock, AsyncMock, patch, MagicMock, mock_open
-import tempfile
-import sys
+from unittest.mock import Mock, AsyncMock, patch, MagicMock
 
 from blowingoff.auth import AuthManager
 

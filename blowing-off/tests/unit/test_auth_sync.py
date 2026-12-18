@@ -4,8 +4,6 @@ import pytest
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import mock_open, patch
-import tempfile
 
 from blowingoff.auth import AuthManager
 

@@ -63,7 +63,6 @@ USAGE:
     await protocol.sync_ack()
 """
 
-import json
 from typing import Dict, List, Any, Optional
 from datetime import datetime, timezone
 import httpx

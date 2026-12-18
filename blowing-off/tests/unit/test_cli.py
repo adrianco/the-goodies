@@ -5,11 +5,9 @@ These tests catch issues like using 'house' instead of 'home' or
 'device' instead of 'accessory' in CLI commands.
 """
 
-import pytest
 from click.testing import CliRunner
 from unittest.mock import Mock, AsyncMock, patch
 import json
-from pathlib import Path
 
 from blowingoff.cli.main import cli
 

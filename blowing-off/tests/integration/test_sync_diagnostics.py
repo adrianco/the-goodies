@@ -5,7 +5,6 @@ These tests help diagnose why sync operations timeout on Windows CI.
 """
 
 import pytest
-import pytest_asyncio
 import asyncio
 import httpx
 import time

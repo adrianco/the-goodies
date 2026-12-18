@@ -6,8 +6,7 @@ summaries for MANUAL entities.
 """
 
 import hashlib
-import base64
-from typing import Optional, Dict, Any
+from typing import Dict, Any
 from pathlib import Path
 
 

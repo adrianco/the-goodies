@@ -5,7 +5,6 @@ but these tests demonstrate how it would be tested if implemented.
 """
 
 import json
-from unittest.mock import Mock, patch, MagicMock
 from io import StringIO
 
 import pytest

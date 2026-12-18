@@ -21,7 +21,6 @@ import uuid
 from blowingoff.graph.local_operations import LocalGraphOperations, SearchResult
 from blowingoff.graph.local_storage import LocalGraphStorage
 from inbetweenies.models import Entity, EntityRelationship, EntityType, RelationshipType
-from inbetweenies.mcp import ToolResult
 
 
 @pytest.fixture

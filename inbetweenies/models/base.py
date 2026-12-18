@@ -43,8 +43,7 @@ DEPENDENCIES:
 """
 
 from datetime import datetime, UTC
-from typing import Optional
-from sqlalchemy import Column, String, DateTime, Integer, Boolean, Float
+from sqlalchemy import Column, String, DateTime
 from sqlalchemy.ext.declarative import declared_attr
 from sqlalchemy.orm import declarative_base
 

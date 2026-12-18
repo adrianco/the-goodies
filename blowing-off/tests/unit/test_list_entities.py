@@ -2,8 +2,7 @@
 
 import json
 import pytest
-from unittest.mock import Mock, AsyncMock, patch, MagicMock
-from pathlib import Path
+from unittest.mock import AsyncMock, patch
 from click.testing import CliRunner
 
 from blowingoff.cli.main import cli
@@ -406,7 +405,7 @@ class TestSearchEntitiesMCPTool:
     @pytest.mark.asyncio
     async def test_search_result_to_dict_with_none_values(self, tmp_path):
         """Test SearchResult.to_dict handles None values properly."""
-        from blowingoff.graph.local_operations import LocalGraphOperations, SearchResult
+        from blowingoff.graph.local_operations import SearchResult
 
         # Create storage with test data
         storage = LocalGraphStorage(str(tmp_path / "test.db"))

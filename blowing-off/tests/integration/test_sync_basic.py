@@ -35,11 +35,7 @@ Requires: FunkyGibbon server running (cd funkygibbon && python -m funkygibbon.ma
 import pytest
 import pytest_asyncio
 import asyncio
-from datetime import datetime
-import json
 import httpx
-import sys
-import os
 
 from blowingoff import BlowingOffClient
 

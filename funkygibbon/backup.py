@@ -64,9 +64,8 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional
 
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from .database import engine, get_db_context
+from .database import get_db_context
 from .config import settings
 
 

@@ -1,8 +1,7 @@
 """Test EntityRelationship model functionality."""
 
-import pytest
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 
 from inbetweenies.models import EntityRelationship, RelationshipType
 

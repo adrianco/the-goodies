@@ -3,7 +3,6 @@ Unit tests for last-write-wins conflict resolution
 """
 import pytest
 from datetime import datetime, timedelta, timezone
-from unittest.mock import Mock
 
 
 class TestLastWriteWinsResolution:

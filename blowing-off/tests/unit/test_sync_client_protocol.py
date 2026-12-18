@@ -5,7 +5,6 @@ server change's updated_at from its version (not the client clock), and parsing
 the response server_time into a UTC-aware watermark.
 """
 
-from datetime import datetime, timezone
 
 from blowingoff.sync.protocol import InbetweeniesProtocol
 from blowingoff.sync.engine import SyncEngine

@@ -67,17 +67,14 @@ if conflict:
     print(f"Conflict resolved: {conflict.reason}")
 """
 
-import json
 from datetime import datetime, UTC
 from typing import Any, Dict, Generic, List, Optional, Type, TypeVar
 
 from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from inbetweenies.models import Base
 from inbetweenies.sync import ConflictResolver, ConflictResolution
-from inbetweenies.repositories import BaseSyncRepository
 
 T = TypeVar("T", bound=Base)
 

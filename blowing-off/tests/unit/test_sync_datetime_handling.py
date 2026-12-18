@@ -1,7 +1,6 @@
 """Test datetime handling in sync process."""
 
 import json
-import pytest
 from datetime import datetime, UTC
 from pathlib import Path
 

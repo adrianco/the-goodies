@@ -11,11 +11,8 @@ import shutil
 from pathlib import Path
 from unittest.mock import Mock, AsyncMock, patch
 import json
-from datetime import datetime, UTC
-import uuid
 
 from blowingoff.client import BlowingOffClient
-from inbetweenies.models import Entity, EntityType
 
 
 @pytest.fixture

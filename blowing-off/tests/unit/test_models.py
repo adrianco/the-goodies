@@ -1,9 +1,8 @@
 """Unit tests for Blowing-Off models."""
 
-import pytest
 from datetime import datetime, UTC
 
-from blowingoff.models import Entity, EntityType, SourceType, EntityRelationship, RelationshipType, SyncMetadata
+from blowingoff.models import Entity, EntityType, SourceType, SyncMetadata
 
 
 class TestModels:
