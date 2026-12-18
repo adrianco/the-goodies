@@ -10,9 +10,8 @@ import tempfile
 from pathlib import Path
 from sqlalchemy import create_engine, text, inspect
 from sqlalchemy.ext.asyncio import create_async_engine
-import asyncio
 
-from funkygibbon.database import Base, init_db
+from funkygibbon.database import Base
 
 
 @pytest.mark.integration

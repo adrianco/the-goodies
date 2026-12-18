@@ -13,7 +13,7 @@ from sqlalchemy import Column, DateTime, Index, Integer, String, JSON
 from .base import Base, InbetweeniesTimestampMixin
 
 if TYPE_CHECKING:
-    from .entity import Entity, EntityType
+    from .entity import Entity
 
 
 def _as_aware(value: datetime) -> datetime:

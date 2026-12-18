@@ -3,7 +3,6 @@ Unit tests for GraphRepository
 """
 
 import pytest
-import sys
 from uuid import uuid4
 from sqlalchemy.ext.asyncio import AsyncSession
 

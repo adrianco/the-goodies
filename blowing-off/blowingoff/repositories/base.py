@@ -65,11 +65,10 @@ USAGE:
             return list(result.scalars().all())
 """
 
-from typing import TypeVar, Generic, Type, Optional, List, Dict, Any
+from typing import TypeVar, Generic, Type, Optional, List
 from datetime import datetime, UTC
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_, or_
-from sqlalchemy.orm import selectinload
+from sqlalchemy import select, and_
 from ..models import Base
 
 T = TypeVar("T", bound=Base)
@@ -188,7 +187,6 @@ class ClientBaseRepository(Generic[T]):
 
     async def mark_synced(self, id: str, server_updated_at: datetime) -> Optional[T]:
         """Mark entity as synced."""
-        from ..models.sync_tracking import ClientSyncTracking
 
         entity = await self.get(id)
         if not entity:
@@ -203,7 +201,6 @@ class ClientBaseRepository(Generic[T]):
 
     async def mark_conflict(self, id: str, error: str) -> Optional[T]:
         """Mark entity as having conflict."""
-        from ..models.sync_tracking import ClientSyncTracking
 
         entity = await self.get(id)
         if not entity:

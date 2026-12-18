@@ -1,9 +1,8 @@
 """Test conflict resolution functionality."""
 
-import pytest
 from datetime import datetime, timezone, timedelta
 
-from inbetweenies.sync.conflict import ConflictResolver, ConflictResolution
+from inbetweenies.sync.conflict import ConflictResolver
 
 
 class TestConflictResolver:

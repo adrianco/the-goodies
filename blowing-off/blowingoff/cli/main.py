@@ -9,11 +9,9 @@ matching the functionality of oook but for the client-side.
 import json
 import sys
 import asyncio
-from typing import Any, Dict, List, Optional
 from pathlib import Path
 
 import click
-import httpx
 from tabulate import tabulate
 from rich.console import Console
 from rich.table import Table

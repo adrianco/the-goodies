@@ -20,10 +20,6 @@ REVISION HISTORY:
 import pytest
 import pytest_asyncio
 import asyncio
-from datetime import datetime, timedelta
-import json
-import httpx
-import uuid
 import sys
 import os
 
@@ -68,7 +64,6 @@ class TestSyncConflicts:
     async def test_concurrent_updates(self, two_clients):
         """Test concurrent updates to same entity."""
         from inbetweenies.models import Entity, EntityType, SourceType
-        import uuid
 
         client1, _ = two_clients[0]
         client2, _ = two_clients[1]
@@ -211,7 +206,6 @@ class TestSyncConflicts:
     async def test_timestamp_tiebreaker(self, two_clients):
         """Test version tiebreaker for conflict resolution."""
         from inbetweenies.models import Entity, EntityType, SourceType
-        from datetime import datetime, UTC
 
         client1, _ = two_clients[0]
         client2, _ = two_clients[1]

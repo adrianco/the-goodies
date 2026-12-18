@@ -4,9 +4,7 @@ Covers the .env upsert helpers, idempotency, secret/token rotation, and that the
 minted client token actually verifies against the persisted JWT secret.
 """
 
-from pathlib import Path
 
-import pytest
 
 from funkygibbon import setup_auth
 from funkygibbon.auth import TokenManager

@@ -8,7 +8,7 @@ managing the automated backup scheduler.
 
 from fastapi import APIRouter, HTTPException, Depends, status
 from pydantic import BaseModel, Field
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict
 
 from ...backup import BackupService
 from ...backup_scheduler import get_scheduler
@@ -99,12 +99,25 @@ async def create_backup(
         # Get backup info to return size
         backup_info = await backup_service.get_backup_info(backup_id)
 
+        # get_backup_info returns None (metadata missing) or an error dict
+        # without size_bytes (metadata unreadable). Either way the backup's
+        # integrity is unknown: report that, naming the backup.
+        if not backup_info or "size_bytes" not in backup_info:
+            reason = (backup_info or {}).get("error", "metadata file missing")
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Backup {backup_id} was written but its metadata "
+                       f"could not be read back: {reason}"
+            )
+
         return CreateBackupResponse(
             backup_id=backup_id,
             message="Backup created successfully",
             size_bytes=backup_info["size_bytes"]
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -311,7 +324,7 @@ async def trigger_backup_now(
             message="Backup triggered successfully"
         )
 
-    except RuntimeError as e:
+    except RuntimeError:
         # Scheduler not initialized - fall back to direct backup service
         try:
             backup_id = await backup_service.create_backup(

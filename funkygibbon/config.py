@@ -40,8 +40,6 @@ from funkygibbon.config import settings
 print(f"API running on {settings.api_host}:{settings.api_port}")
 """
 
-import os
-from pathlib import Path
 from typing import Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict

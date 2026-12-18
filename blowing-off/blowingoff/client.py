@@ -40,7 +40,6 @@ PRODUCTION READY:
 Client successfully connects, syncs, and operates with full functionality.
 All MCP tools working locally with server data."""
 
-import os
 import asyncio
 import gc
 import logging
@@ -50,7 +49,7 @@ from typing import Dict, Any, List, Optional, Callable, Union
 from datetime import datetime, UTC
 from pathlib import Path
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
-from sqlalchemy import event, text
+from sqlalchemy import text
 import json
 import httpx
 

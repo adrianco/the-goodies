@@ -3,8 +3,6 @@ Simple integration test to verify server connection and basic sync.
 """
 
 import pytest
-import pytest_asyncio
-import asyncio
 import httpx
 from blowingoff import BlowingOffClient
 

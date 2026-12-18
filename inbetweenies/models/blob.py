@@ -7,9 +7,8 @@ that are associated with entities in the knowledge graph.
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 from sqlalchemy import Column, String, LargeBinary, Integer, DateTime, JSON, Enum as SQLEnum
-from sqlalchemy.orm import relationship
 
 from .base import Base, InbetweeniesTimestampMixin
 

@@ -10,9 +10,8 @@ from typing import List, Optional, Any
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, or_
 
-from inbetweenies.graph import GraphOperations, GraphSearch
 from inbetweenies.mcp import MCPTools
-from inbetweenies.models import Entity, EntityType, EntityRelationship, RelationshipType, SourceType
+from inbetweenies.models import Entity, EntityType, EntityRelationship, RelationshipType
 from inbetweenies.models.blob import Blob, BlobStatus
 from .graph import apply_write_invariants, stamp_relationship
 

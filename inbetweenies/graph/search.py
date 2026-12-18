@@ -4,9 +4,8 @@ Graph search functionality.
 Provides search capabilities across entities with scoring and highlighting.
 """
 
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict
 from abc import ABC, abstractmethod
-import re
 from difflib import SequenceMatcher
 
 from ..models import Entity, EntityType

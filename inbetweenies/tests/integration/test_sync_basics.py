@@ -1,8 +1,6 @@
 """Basic integration tests for sync functionality."""
 
-import pytest
 from datetime import datetime, timezone, timedelta
-from typing import List, Dict, Any
 
 from inbetweenies.models import (
     Entity, EntityRelationship, EntityType, RelationshipType,

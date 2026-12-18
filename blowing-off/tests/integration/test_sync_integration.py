@@ -6,7 +6,6 @@ Tests the sync engine, protocol, and conflict resolution.
 
 import pytest
 import pytest_asyncio
-import json
 from datetime import datetime, timedelta, UTC
 from contextlib import nullcontext
 from unittest.mock import Mock, AsyncMock, patch
@@ -15,8 +14,7 @@ import httpx
 
 from blowingoff.sync.engine import SyncEngine
 from blowingoff.sync.protocol import InbetweeniesProtocol
-from inbetweenies.sync import SyncState, Change, SyncOperation
-from inbetweenies.models import Entity, EntityType
+from inbetweenies.sync import Change, SyncOperation
 
 
 def make_mock_graph_ops(**overrides):

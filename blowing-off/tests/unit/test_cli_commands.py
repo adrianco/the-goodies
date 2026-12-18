@@ -10,7 +10,6 @@ import tempfile
 from pathlib import Path
 from unittest.mock import Mock, AsyncMock, patch, MagicMock
 from click.testing import CliRunner
-from datetime import datetime
 
 from blowingoff.cli.main import cli
 

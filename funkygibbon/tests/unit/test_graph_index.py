@@ -2,7 +2,6 @@
 Unit tests for GraphIndex
 """
 
-import pytest
 from uuid import uuid4
 
 from funkygibbon.models import (

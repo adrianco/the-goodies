@@ -9,9 +9,9 @@ import itertools
 import re
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any, Optional
 from sqlalchemy import (
-    Boolean, Column, Index, Integer, JSON, String, DateTime, text
+    Boolean, Column, Index, Integer, JSON, String, text
 )
 
 from .base import Base, InbetweeniesTimestampMixin
