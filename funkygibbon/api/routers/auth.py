@@ -9,13 +9,12 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field
 from typing import Optional, Dict, Any
 from datetime import timedelta
-import json
 import logging
 import os
 
 from ...auth import (
     PasswordManager, TokenManager, QRCodeManager,
-    auth_rate_limiter, rate_limit_decorator,
+    rate_limit_decorator,
     audit_logger, SecurityEventType, get_request_info
 )
 from ...config import settings
@@ -527,11 +526,12 @@ async def refresh_token(user: Dict[str, Any] = Depends(require_auth)):
             detail="Only admin tokens can be refreshed"
         )
 
-    # Create new token
+    # Create new token. Carry the permissions claim forward; a token without
+    # one gets [] rather than null -- refresh may narrow access, never widen it.
     new_token = token_manager.create_token(
         user_id=user.get("sub"),
-        role=user.get("role"),
-        permissions=user.get("permissions"),
+        role="admin",  # checked above
+        permissions=user.get("permissions") or [],
         expires_delta=timedelta(days=7)
     )
 

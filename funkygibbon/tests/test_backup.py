@@ -366,6 +366,29 @@ class TestBackupAPI:
         assert data["message"] == "Backup created successfully"
         assert data["size_bytes"] > 0
 
+    @pytest.mark.parametrize("info", [
+        None,  # metadata file missing
+        {"backup_id": "x", "error": "Failed to read metadata: boom", "integrity_ok": False},
+    ])
+    def test_create_backup_unreadable_metadata_names_the_backup(
+        self, client, auth_token, monkeypatch, info
+    ):
+        """If the new backup's metadata can't be read back, the 500 names the
+        backup id and the reason -- not a bare KeyError/TypeError."""
+        from funkygibbon.api.routers import backup as backup_router
+
+        async def fake_info(backup_id):
+            return info
+
+        monkeypatch.setattr(backup_router.backup_service, "get_backup_info", fake_info)
+        resp = client.post("/api/v1/backup/create", json={"description": "meta"},
+                           headers=_auth(auth_token))
+        assert resp.status_code == 500, resp.text
+        detail = resp.json()["detail"]
+        assert "metadata" in detail
+        backup_id = detail.split("Backup ")[1].split(" ")[0]
+        assert len(backup_id) == 15  # a real id from create_backup, not "x"
+
     def test_create_backup_without_auth_fails(self, client):
         resp = client.post("/api/v1/backup/create", json={"description": "Test"})
         assert resp.status_code in (401, 403)
