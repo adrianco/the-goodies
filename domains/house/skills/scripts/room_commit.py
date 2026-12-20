@@ -145,7 +145,13 @@ def _apply_create_door(fg: FGClient, diff: Dict[str, Any], created: Dict[str, st
     if lock_ref:
         lock_id = _resolve_entity_ref(lock_ref, created)
         if lock_id:
-            fg.create_relationship(lock_id, did, "controls")
+            try:
+                fg.create_relationship(lock_id, did, "controls")
+            except FunkyGibbonError as e:
+                # the-goodies v0.8 vocabulary refuses device -> door 'controls'.
+                # The door still records content.lock_device_id, so the link is
+                # kept in content; don't fail the whole door diff over the edge.
+                print(f"  note: lock->door edge refused; kept as content.lock_device_id ({e})", file=sys.stderr)
     return did
 
 
@@ -344,12 +350,39 @@ def _apply_photo_attachments(
         if photo_ids:
             attach_photos_for_entity(entity_id, photo_ids)
 
+    # Photos attached to the session but referenced by no diff (typically
+    # parent_hint="room" overview shots) used to be silently dropped. Attach
+    # them to the room itself so nothing the user sent is lost.
+    room_id = session.data.get("room_entity_id")
+    if room_id:
+        leftover = [pid for pid in photos if pid not in result.photo_blobs]
+        if leftover:
+            attach_photos_for_entity(room_id, leftover)
+
 
 def commit_session(session_id: str) -> Dict[str, Any]:
     """Apply all diffs in the session. Returns a CommitResult dict."""
     session = RoomSession.load(session_id)
     if session.data.get("status") == "committed":
         return {"committed": 0, "skipped": 0, "errors": ["already committed"], "new_entities": {}}
+
+    # Pre-flight: every create_* diff must carry draft.name. A malformed diff
+    # used to fail mid-commit while the good diffs applied and the session was
+    # archived anyway (Water Mech Room, 2026-12-19). Refuse the whole commit
+    # up front instead, with nothing written, so the session can be fixed.
+    bad = [
+        f"diff #{d.get('idx')} ({d.get('action')}): missing draft.name"
+        for d in session.diffs
+        if str(d.get("action", "")).startswith("create_")
+        and not (isinstance(d.get("draft"), dict) and d["draft"].get("name"))
+    ]
+    for d in session.diffs:
+        if d.get("action") == "create_keypad" and isinstance(d.get("draft"), dict):
+            for j, b in enumerate(d["draft"].get("buttons") or []):
+                if not (isinstance(b, dict) and b.get("name")):
+                    bad.append(f"diff #{d.get('idx')} (create_keypad): button {j} missing name")
+    if bad:
+        return {"committed": 0, "skipped": 0, "errors": ["preflight: nothing written"] + bad, "new_entities": {}}
 
     fg = FGClient()
     home = fg.get_home()

@@ -200,7 +200,30 @@ class RoomSession:
 
     # ── Mutations ────────────────────────────────────────────────────────────
 
+    @staticmethod
+    def validate_diff(diff: Dict[str, Any]) -> None:
+        """Reject a malformed diff the moment it is written, not at commit.
+
+        room_commit expects create_* diffs as {"action", "draft": {"name",
+        "content", "located_in_room_id"/"connects_to", "photos"}} and keypad
+        buttons each with a "name". A diff written from memory in the wrong
+        shape used to sit in the session until Save, then fail half-way
+        (2026-12-19, Water Mech Room and Bin Room).
+        """
+        action = str(diff.get("action", ""))
+        if action.startswith("create_"):
+            draft = diff.get("draft")
+            if not isinstance(draft, dict) or not draft.get("name"):
+                raise ValueError(f"{action} diff needs draft.name (got keys {sorted(diff)})")
+            if action == "create_keypad":
+                for j, b in enumerate(draft.get("buttons") or []):
+                    if not (isinstance(b, dict) and b.get("name")):
+                        raise ValueError(f"create_keypad button {j} needs a name")
+            if "photo_ids" in diff or "photo_ids" in draft:
+                raise ValueError("use draft.photos, not photo_ids")
+
     def add_diff(self, diff: Dict[str, Any]) -> None:
+        self.validate_diff(diff)
         # Assign an index so the review can reference "diff #3"
         diff.setdefault("idx", len(self.data["diffs"]))
         diff.setdefault("added_at", _now_iso())
@@ -214,6 +237,7 @@ class RoomSession:
         self.save()
 
     def replace_diff(self, idx: int, new_diff: Dict[str, Any]) -> None:
+        self.validate_diff(new_diff)
         new_diff["idx"] = idx
         new_diff.setdefault("added_at", _now_iso())
         self.data["diffs"] = [
