@@ -42,6 +42,7 @@ Corfe post issues and PRs against this repo when they have one to share.
 | Source | Feeds | What it does |
 |---|---|---|
 | [`weather_devices`](weather_devices/SOURCE.md) | `house` | Read access for Ambient Weather, PurpleAir and Tempest/WeatherFlow devices. |
+| [`unifi`](unifi/SOURCE.md) | `house` | UniFi Network controller clients and APs: is a device on the network, and which AP is it on. |
 
 ## Adding one
 
