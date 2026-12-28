@@ -53,7 +53,7 @@ dependencies = [
     # Verified (full suite, 2026-12-03): fastapi 0.164.0 + starlette 1.6.0 and
     # fastapi 0.165.1 + starlette 1.10.0. Keep the ceiling at the newest
     # verified release; raise it only after re-running the suite.
-    "starlette>=1.6.0,<1.11.0",
+    "starlette>=1.6.0,<1.12.0",
     "uvicorn[standard]>=0.24.0",
     "httpx>=0.25.2",
     "click>=8.1.7",
